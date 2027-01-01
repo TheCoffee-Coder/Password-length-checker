@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Databases & local storage (SQLite / better-sqlite3 & ChromaDB)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+chroma_db/
+data/
