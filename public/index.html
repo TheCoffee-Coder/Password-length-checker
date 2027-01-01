@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private, local-first password strength and leak checker.">
+  <title>Password Guardian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Password Guardian home"><span class="brand-mark" aria-hidden="true"></span>Password Guardian</a>
+    <nav aria-label="Main navigation">
+      <a href="/checker.html">Checker</a>
+      <a href="/history.html">History</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch theme"><i data-lucide="moon"></i></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Private by design</p>
+        <h1>Know what your password is <span>really</span> worth.</h1>
+        <p class="hero-text">Check length, patterns and known leaks without sending your password or its full hash anywhere.</p>
+        <a class="button primary" href="/checker.html">Check a password <i data-lucide="arrow-right"></i></a>
+        <div class="privacy-note"><i data-lucide="shield-check"></i><span>Only a five-character hash prefix leaves your browser.</span></div>
+      </div>
+      <div class="scene-wrap" aria-hidden="true">
+        <canvas id="security-scene"></canvas>
+        <div class="scene-fallback">
+          <div class="fallback-ring ring-one"></div>
+          <div class="fallback-ring ring-two"></div>
+          <i data-lucide="lock-keyhole"></i>
+        </div>
+        <span class="scene-label">LOCAL-FIRST SECURITY</span>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <p class="eyebrow">How your privacy works</p>
+      <div class="steps">
+        <article><span>01</span><h2>It changes locally</h2><p>Your browser turns the password into a SHA-1 hash using Web Crypto.</p></article>
+        <article><span>02</span><h2>Only a prefix travels</h2><p>The server receives five hash characters, never the password or full hash.</p></article>
+        <article><span>03</span><h2>Your browser decides</h2><p>It compares the remaining hash locally and shows the leak count.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>Developed by Salah Dev</footer>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/scene.js"></script>
+</body>
+</html>

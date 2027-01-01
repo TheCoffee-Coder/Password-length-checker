@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
+const path = require('node:path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,7 +13,18 @@ function createApp({ fetchImpl = global.fetch } = {}) {
   const api = express();
 
   api.disable('x-powered-by');
-  api.use(helmet());
+  api.use(helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", 'https://unpkg.com'],
+        styleSrc: ["'self'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        connectSrc: ["'self'"],
+        imgSrc: ["'self'", 'data:'],
+      },
+    },
+  }));
   api.use(express.json({ limit: '4kb' }));
   api.use('/api/', rateLimit({
     windowMs: 60 * 1000,
@@ -60,6 +72,8 @@ function createApp({ fetchImpl = global.fetch } = {}) {
       return res.status(502).json({ error: 'Could not check for leaks' });
     }
   });
+
+  api.use(express.static(path.join(__dirname, 'public')));
 
   api.use((error, req, res, next) => {
     if (res.headersSent) return next(error);
