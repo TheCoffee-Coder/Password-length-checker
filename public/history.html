@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Encrypted local password history.">
+  <title>History | Password Guardian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="history">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Password Guardian home"><span class="brand-mark" aria-hidden="true"></span>Password Guardian</a>
+    <nav aria-label="Main navigation">
+      <a href="/checker.html">Checker</a>
+      <a href="/history.html" aria-current="page">History</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch theme"><i data-lucide="moon"></i></button>
+    </nav>
+  </header>
+
+  <main class="history-page">
+    <section class="page-heading">
+      <p class="eyebrow">Encrypted on this device</p>
+      <h1>Your saved checks.</h1>
+      <p>Entries are encrypted with AES-GCM. A forgotten passphrase cannot be recovered.</p>
+    </section>
+
+    <section id="unlock-panel" class="unlock-card">
+      <div class="unlock-icon"><i data-lucide="lock-keyhole"></i></div>
+      <h2 id="unlock-heading">Create a history passphrase</h2>
+      <p id="unlock-copy">This passphrase protects entries stored only in this browser.</p>
+      <form id="unlock-form">
+        <label for="master-passphrase">Master passphrase</label>
+        <input id="master-passphrase" type="password" autocomplete="current-password" minlength="12" required>
+        <button id="unlock-button" class="button primary" type="submit">Unlock history</button>
+      </form>
+      <p id="history-status" role="status"></p>
+    </section>
+
+    <section id="history-content" hidden>
+      <div class="history-toolbar">
+        <span id="entry-count"></span>
+        <div>
+          <button id="lock-button" class="button secondary" type="button"><i data-lucide="lock"></i> Lock now</button>
+          <button id="clear-button" class="button danger" type="button"><i data-lucide="trash-2"></i> Clear all</button>
+        </div>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer>Developed by Salah Dev</footer>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check password strength and known leaks privately.">
+  <title>Password Checker | Password Guardian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="checker">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Password Guardian home"><span class="brand-mark" aria-hidden="true"></span>Password Guardian</a>
+    <nav aria-label="Main navigation">
+      <a href="/checker.html" aria-current="page">Checker</a>
+      <a href="/history.html">History</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch theme"><i data-lucide="moon"></i></button>
+    </nav>
+  </header>
+
+  <main class="checker-page">
+    <section class="page-heading">
+      <p class="eyebrow">Private password check</p>
+      <h1>Put your password to the test.</h1>
+      <p>Nothing leaves your browser except five hash characters. A known leak overrides every other rating.</p>
+    </section>
+
+    <div class="checker-layout">
+      <section class="checker-card" aria-labelledby="password-label">
+        <label id="password-label" for="password">Password</label>
+        <div class="password-field">
+          <input id="password" type="password" autocomplete="new-password" spellcheck="false" placeholder="Enter a password">
+          <button id="toggle-password" class="icon-button" type="button" aria-label="Show password"><i data-lucide="eye"></i></button>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+        <div class="result-heading">
+          <span id="result-icon" aria-hidden="true"><i data-lucide="circle-help"></i></span>
+          <div><strong id="result-label">Ready to check</strong><small id="result-summary">Enter a password to begin.</small></div>
+        </div>
+        <div class="actions">
+          <button id="save-button" class="button primary" type="button" disabled><i data-lucide="bookmark"></i> Save to history</button>
+          <a class="text-link" href="/history.html">Open history <i data-lucide="arrow-up-right"></i></a>
+        </div>
+        <p id="privacy-status" class="privacy-status" role="status"></p>
+      </section>
+
+      <section class="feedback-card" aria-live="polite">
+        <h2>What we found</h2>
+        <dl>
+          <div><dt>Length</dt><dd id="length-value">0 characters</dd></div>
+          <div><dt>Character variety</dt><dd id="variety-value">None</dd></div>
+          <div><dt>Common patterns</dt><dd id="pattern-value">None detected</dd></div>
+          <div><dt>Known leaks</dt><dd id="leak-value">Not checked</dd></div>
+        </dl>
+        <div class="tip-box"><i data-lucide="lightbulb"></i><div><strong>Tip</strong><p id="tip-text">Aim for at least 16 characters, with words or characters that are hard to predict.</p></div></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Developed by Salah Dev</footer>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/checker.js"></script>
+</body>
+</html>
